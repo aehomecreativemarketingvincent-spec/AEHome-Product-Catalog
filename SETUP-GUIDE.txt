@@ -1,0 +1,41 @@
+AE HOME WHOLESALE PARTNER V2.5 — FULL PACKAGE
+
+WHAT IS INCLUDED
+- Code.gs and Code.txt: Google Apps Script backend
+- Index.html and Index.txt: catalog/admin/partner frontend
+- pwa/: installable Progressive Web App wrapper, manifest, service worker, and AE Home icons
+
+PART A — UPDATE GOOGLE APPS SCRIPT
+1. Open the Apps Script project connected to the existing spreadsheet.
+2. Replace the complete Code.gs with this package's Code.gs.
+3. Replace the complete Index.html with this package's Index.html.
+4. Save the project.
+5. Deploy > Manage deployments > Edit > New version > Deploy.
+6. Keep the existing spreadsheet and Script Properties (ADMIN_EMAIL and ADMIN_PASSWORD). Do NOT delete sheets.
+
+PART B — HOST THE INSTALLABLE APP ON VERCEL
+1. Create a new Vercel project and upload/deploy the CONTENTS of the pwa folder as a static site.
+2. The PWA wrapper already points to the supplied Apps Script web app URL.
+3. Ensure the deployed site uses HTTPS (Vercel provides HTTPS automatically).
+4. Open the Vercel URL on Android Chrome and choose Install app / Add to Home Screen.
+5. On iPhone, open the Vercel URL in Safari > Share > Add to Home Screen.
+
+IMPORTANT TECHNICAL NOTES
+- The PWA is a branded installable shell. Product catalog, admin, partner approval, pricing and login are served by the existing Apps Script web app inside the wrapper.
+- The Apps Script doGet now allows framing for this wrapper. Redeploy Apps Script before testing the Vercel PWA.
+- Internet is required for login, live products and prices. The service worker caches only the PWA shell; it does not cache private wholesale data.
+- Existing wholesale partner rows remain in the same columns. Email is now optional for new applications; mobile number is accepted as the login identifier. Existing email accounts continue to work.
+- Mobile number must be unique. Existing records with duplicate contact numbers should be checked before approving new registrations.
+- Existing partners may continue using their registered email or their contact number if that number is stored in the Contact Number column.
+
+TEST CHECKLIST
+[ ] Public catalog loads from PWA
+[ ] Existing admin login works
+[ ] Existing partner can log in using email
+[ ] Existing partner can log in using mobile number
+[ ] New application with email works
+[ ] New application without email works
+[ ] Admin approves partner
+[ ] Approved partner can see wholesale products and prices
+[ ] Public catalog response does not expose wholesale prices
+[ ] Install icon and app name display correctly on phone

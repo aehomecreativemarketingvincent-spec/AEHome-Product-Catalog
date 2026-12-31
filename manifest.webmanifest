@@ -1,0 +1,16 @@
+{
+  "id": "/",
+  "name": "AE Home Wholesale Partner",
+  "short_name": "AE Home",
+  "description": "AE Home Product Catalog and Wholesale Partner Portal",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#77d3f0",
+  "theme_color": "#174f91",
+  "icons": [
+    {"src":"/icons/ae-home-192.png","sizes":"192x192","type":"image/png","purpose":"any"},
+    {"src":"/icons/ae-home-512.png","sizes":"512x512","type":"image/png","purpose":"any maskable"}
+  ]
+}

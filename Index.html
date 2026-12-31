@@ -1,0 +1,607 @@
+<!DOCTYPE html><html lang="en"><head><base target="_top"><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AE Home | Product Catalog</title>
+<style>
+:root{--green:#087646;--blue:#174F91;--gold:#C9A45C;--warm:#FAF8F2;--ink:#173B3A;--muted:#687A78;--line:#E4E0D5;--bg:#FAF8F2}*{box-sizing:border-box}body{margin:0;font:14px/1.45 system-ui,Arial;color:var(--ink);background:var(--bg)}header{background:linear-gradient(115deg,#087646 0%,#0B765E 48%,#174F91 100%);color:white;padding:28px 18px}.wrap{max-width:1180px;margin:auto}.brand{font-size:12px;letter-spacing:2px;font-weight:800}.tag{font-size:13px;opacity:.9}h1{font-size:clamp(28px,5vw,46px);margin:14px 0 5px}header p{margin:0;color:#e0f7ef}main{padding:18px 14px 35px}.toolbar,.panel,.card{background:#fff;border:1px solid var(--line);border-radius:15px}.toolbar{padding:14px;margin-bottom:16px}.row{display:flex;gap:9px;flex-wrap:wrap;align-items:center}input,select,textarea,button{font:inherit}input,select,textarea{border:1px solid #c8d9d8;border-radius:9px;padding:10px;color:var(--ink);background:white;min-width:0}#search{flex:1;min-width:190px}.btn{border:1px solid #c8d9d8;border-radius:9px;background:white;color:#145745;padding:9px 13px;font-weight:650;cursor:pointer}.primary{background:#076a51;color:white;border-color:#076a51}.danger{color:#a22;background:#fff7f7;border-color:#e8caca}.toolbar{box-shadow:0 5px 18px rgba(23,59,58,.04)}.summary{display:flex;justify-content:space-between;gap:8px;align-items:center;color:var(--muted);font-size:12px;margin:12px 2px}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:13px}.card{overflow:hidden;display:flex;flex-direction:column;min-width:0}.photo{height:190px;min-height:190px;flex:0 0 190px;box-sizing:border-box;padding:12px;display:flex;align-items:center;justify-content:center;overflow:hidden;background:#fff;position:relative}.photo img{display:block;width:100%;height:100%;max-width:100%;max-height:100%;min-width:0;min-height:0;object-fit:contain;object-position:center}.placeholder{width:100%;height:100%;min-height:0;display:grid;place-items:center;text-align:center;color:#6b8084;background:#f1f6f5;border:1px dashed #c6d9d7;border-radius:9px}.details{position:relative;z-index:1;box-sizing:border-box;min-width:0;padding:13px;border-top:1px solid #edf1f1;background:#fff;flex:1 0 auto}.eyebrow{font-size:10px;color:var(--green);font-weight:800;text-transform:uppercase;letter-spacing:.5px}h2{font-size:17px;margin:6px 0}.variants,.note{font-size:12px;color:#526d73;overflow-wrap:anywhere;word-break:normal;min-width:0}.price{font-size:16px;font-weight:800;color:var(--green);margin-top:8px}.status{font-size:10px;color:#718085;margin-top:9px}.panel{padding:16px;margin:0 0 16px}.panel h2{margin:0 0 12px}.adminhead{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}.formgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.field{display:flex;flex-direction:column;gap:5px}.field label{font-size:11px;font-weight:750;color:#526d73}.field.full{grid-column:1/-1}textarea{min-height:65px;resize:vertical}.hidden{display:none!important}.producttable{width:100%;border-collapse:collapse;font-size:12px}.producttable th,.producttable td{padding:9px 7px;border-bottom:1px solid #edf1f1;text-align:left}.producttable th{color:#60777a}.actions{display:flex;gap:5px}.hint{font-size:11px;color:var(--muted)}.imagepreview{display:flex;gap:12px;align-items:center;padding:10px;border:1px dashed #c8d9d8;border-radius:10px;background:#f8fbfa}.imagepreview img{width:92px;height:76px;object-fit:contain;background:#fff;border:1px solid var(--line);border-radius:8px}.imagepreview .previewtext{font-size:11px;color:var(--muted)}.login{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.login input{max-width:240px}footer{background:#123F50;color:#e3eeed;padding:20px;font-size:12px}footer strong{color:#fff}@media(max-width:560px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.photo{height:140px;min-height:140px;flex:0 0 140px;padding:8px}.details{padding:9px}h2{font-size:14px}.formgrid{grid-template-columns:1fr}.toolbar{padding:11px}.producttable{min-width:620px}.tablewrap{overflow:auto}}
+
+.contact-footer{background:#174F91;color:#FFFFFF;padding:12px 18px 8px}
+.contact-inner{max-width:1180px;margin:auto;display:grid;grid-template-columns:1.2fr 1fr;gap:12px;align-items:center}
+.contact-footer h2{font-size:16px;margin:0 0 3px;color:#FFFFFF}
+.contact-footer p{margin:3px 0;color:#FFFFFF}
+.contact-links{display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end}
+.contact-link{display:inline-flex;align-items:center;gap:9px;padding:8px 12px;border-radius:999px;background:#fff;color:#174F91;text-decoration:none;font-weight:750;border:1px solid rgba(23,79,145,.15);box-shadow:0 3px 12px rgba(15,60,90,.10)}
+.contact-link:hover{transform:translateY(-1px);box-shadow:0 5px 16px rgba(15,60,90,.16)}
+.contact-icon{width:20px;height:20px;display:inline-grid;place-items:center;font-size:17px}
+.footer-bottom{max-width:1180px;margin:7px auto 0;padding-top:5px;border-top:1px solid rgba(255,255,255,.25);font-size:10px;color:#FFFFFF}
+@media(max-width:650px){.contact-inner{grid-template-columns:1fr}.contact-links{justify-content:flex-start}.contact-footer{padding:24px 15px 18px}}
+
+.site-header{background:#174F91;color:#FFFFFF;padding:18px}
+.header-inner{display:flex;align-items:center;justify-content:space-between;gap:22px}
+.brand-lockup{display:flex;align-items:center;gap:20px;min-width:0}
+.ae-logo{display:block;width:min(390px,42vw);height:auto;max-height:125px;object-fit:contain}
+.header-copy .tag{font-weight:850;letter-spacing:1.5px;color:#FFFFFF;text-shadow:0 1px 3px rgba(15,55,75,.22)}
+.header-copy h1{color:#FFFFFF;margin:6px 0 4px;font-size:clamp(22px,3vw,34px);font-weight:850;text-shadow:0 2px 5px rgba(15,55,75,.22)}
+.header-copy p{color:#FFFFFF;font-weight:600;text-shadow:0 1px 3px rgba(15,55,75,.18)}
+.wholesale-cta{flex:0 0 auto;display:inline-flex;align-items:center;gap:8px;padding:12px 17px;border-radius:999px;background:#FFFFFF;color:#174F91;text-decoration:none;font-weight:800;box-shadow:0 5px 16px rgba(10,74,75,.16)}
+.wholesale-cta:hover{background:#EAF2FA}
+.wholesale-area{max-width:1180px;margin:0 auto 22px;padding:0 14px}
+.wholesale-card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px}
+.wholesale-card h2{margin:0 0 5px;color:var(--blue)}
+.wholesale-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.wholesale-field{display:flex;flex-direction:column;gap:5px}
+.wholesale-field label{font-size:11px;font-weight:750;color:#526d73}
+.wholesale-field.full{grid-column:1/-1}
+.wholesale-field input,.wholesale-field textarea{width:100%}
+.wholesale-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.wholesale-status{font-size:12px;color:var(--muted);margin-top:8px}
+.partner-products{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px;margin-top:12px}
+.partner-product{border:1px solid var(--line);border-radius:12px;padding:11px;background:#fff}
+.partner-product strong{display:block;margin:5px 0}
+.partner-product small{color:var(--muted)}
+.admin-applications{margin-top:18px;overflow:auto}
+.admin-applications table{width:100%;border-collapse:collapse;font-size:12px;min-width:650px}
+.admin-applications th,.admin-applications td{padding:8px;border-bottom:1px solid var(--line);text-align:left}
+@media(max-width:760px){.header-inner{align-items:flex-start;flex-direction:column}.brand-lockup{align-items:flex-start;flex-direction:column;gap:8px}.ae-logo{width:min(100%,340px);max-height:100px}.wholesale-cta{align-self:flex-start}}
+@media(max-width:560px){.wholesale-grid{grid-template-columns:1fr}.wholesale-field.full{grid-column:auto}}
+
+.wholesale-area.is-open{position:fixed;inset:0;z-index:1000;max-width:none;margin:0;padding:22px 14px;background:rgba(12,35,48,.58);display:flex;align-items:flex-start;justify-content:center;overflow:auto}
+.wholesale-area.is-open .wholesale-card{width:min(100%,820px);margin:12px auto 28px;box-shadow:0 18px 55px rgba(0,0,0,.22)}
+.wholesale-area.is-open .wholesale-card h2{margin:0}
+body.wholesale-open,body.modal-open{overflow:hidden}
+
+/* Fixed viewing frame: header and contact footer stay visible; catalog scrolls */
+html,body{height:100%;min-height:100%;overflow:hidden}
+body{height:100dvh;display:flex;flex-direction:column}
+.site-header{position:relative;z-index:30;flex:0 0 auto}
+main.wrap{width:100%;flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding-bottom:24px}
+.contact-footer{position:relative;z-index:30;flex:0 0 auto;padding:8px 18px 6px}
+.contact-inner{gap:12px}
+.contact-footer h2{font-size:17px;margin-bottom:3px}
+.contact-footer p{font-size:10px;line-height:1.25}
+.footer-bottom{margin-top:5px;padding-top:5px}
+@media(max-width:650px){
+  .contact-footer{padding:9px 12px 7px}
+  .contact-inner{grid-template-columns:1fr;gap:7px}
+  .contact-links{justify-content:flex-start;gap:7px}
+  .contact-link{padding:7px 10px;font-size:11px}
+  .contact-footer h2{font-size:15px}
+  .contact-footer p{font-size:10px}
+  .footer-bottom{font-size:9px;margin-top:6px;padding-top:5px}
+}
+
+.featured-section{margin:0 0 18px;padding:15px;background:#fff;border:1px solid var(--line);border-radius:15px}
+.featured-heading{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:11px}
+.featured-kicker{font-size:10px;font-weight:850;letter-spacing:1.4px;color:var(--green)}
+.featured-heading h2{margin:3px 0;color:var(--blue);font-size:20px}
+.featured-heading p{margin:0;color:var(--muted);font-size:12px}
+.featured-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.featured-item{display:block;min-width:0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff;color:var(--ink);text-align:left;padding:0;cursor:pointer}
+.featured-item:hover{border-color:#50CFA8;box-shadow:0 5px 15px rgba(20,80,80,.09)}
+.featured-photo{height:190px;background:#fff;display:flex;align-items:center;justify-content:center;overflow:hidden;padding:8px}
+.featured-photo img{width:100%;height:100%;object-fit:contain;display:block}
+.featured-meta{padding:11px 12px}
+.featured-meta small{display:block;color:var(--green);font-size:9px;font-weight:800;text-transform:uppercase;letter-spacing:.35px}
+.featured-meta strong{display:block;font-size:14px;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media(max-width:650px){.featured-section{padding:11px}.featured-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.featured-photo{height:145px}.featured-heading h2{font-size:18px}}
+
+.home-catalog-action{display:flex;justify-content:center;margin-top:14px}
+.catalog-view-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:2px 0 12px}
+.catalog-view-head h2{margin:0;color:#174F91}
+.catalog-view-head p{margin:3px 0 0;color:var(--muted);font-size:12px}
+.category-browse{display:flex;flex-wrap:wrap;gap:7px;margin:0 0 12px}
+.category-chip{border:1px solid #C9D6E5;background:#fff;color:#174F91;border-radius:999px;padding:7px 11px;font-size:11px;font-weight:700;cursor:pointer}
+.category-chip.active,.category-chip:hover{background:#174F91;color:#fff;border-color:#174F91}
+.featured-heading h2{color:#174F91}
+.featured-kicker{color:#174F91}
+
+/* V1.4 responsive refinements */
+:root{--blue:#174F91;--bg:#FAF8F2;--line:#E4E0D5;--ink:#173B3A;--muted:#687A78}
+.site-header{background:#174F91;color:#fff;padding:14px 0}
+.header-inner{width:94%;max-width:1600px;margin:0 auto;gap:24px}
+.brand-lockup{gap:18px;flex:1}
+.ae-logo{width:clamp(190px,22vw,330px);max-height:105px}
+.header-copy{min-width:0}
+.header-copy .tag,.header-copy h1,.header-copy p{color:#fff}
+.header-copy h1{font-size:clamp(22px,2.5vw,34px);line-height:1.12}
+.wholesale-cta{white-space:nowrap}
+main.wrap{width:94%;max-width:1600px;margin:0 auto;padding:16px 0 22px}
+.toolbar{padding:11px;margin-bottom:13px}
+.toolbar .row{width:100%}
+#search{width:100%;min-width:0;flex:1}
+.home-search-actions{display:flex;gap:8px}
+.featured-section{margin:0;padding:15px}
+.featured-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.contact-footer{background:#174F91;color:#fff;padding:7px 3% 6px}
+.contact-inner{width:94%;max-width:1600px;grid-template-columns:1fr auto;gap:12px}
+.contact-footer h2{font-size:14px;margin:0 0 1px;color:#fff}
+.contact-footer p{font-size:10px;line-height:1.2;margin:2px 0;color:#fff}
+.contact-footer strong{font-size:10px;color:#fff}
+.contact-links{gap:7px}
+.contact-link{font-size:10px;padding:6px 10px;box-shadow:none}
+.footer-bottom{width:94%;max-width:1600px;margin:5px auto 0;padding-top:4px;font-size:9px;color:#fff}
+.floating-messenger{position:fixed;right:20px;bottom:22px;z-index:1200;width:56px;height:56px;border-radius:50%;display:grid;place-items:center;background:#0876D1;color:#fff;text-decoration:none;box-shadow:0 7px 22px rgba(0,0,0,.24);border:3px solid #fff;transition:transform .18s,box-shadow .18s}
+.floating-messenger:hover{transform:translateY(-3px);box-shadow:0 10px 26px rgba(0,0,0,.3)}
+.floating-messenger svg{width:27px;height:27px;fill:currentColor}
+.modal-shell{display:none;position:fixed;inset:0;z-index:1100;background:rgba(12,30,48,.62);padding:24px;align-items:center;justify-content:center}
+.modal-shell.is-open{display:flex}
+.modal-dialog{position:relative;width:min(1180px,96vw);max-height:calc(100dvh - 48px);overflow:auto;background:var(--bg);border-radius:17px;border:1px solid rgba(255,255,255,.6);box-shadow:0 22px 70px rgba(0,0,0,.3);padding:18px}
+.modal-titlebar{display:flex;align-items:center;justify-content:space-between;gap:12px;position:sticky;top:-18px;z-index:4;background:var(--bg);padding:2px 0 12px;border-bottom:1px solid var(--line);margin-bottom:13px}
+.modal-titlebar h2{margin:0;color:var(--blue);font-size:clamp(18px,2vw,24px)}
+.modal-close{min-width:42px;min-height:40px;font-size:18px}
+.catalog-modal-tools{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:9px;margin-bottom:12px}
+.catalog-modal-tools input{width:100%}
+.catalog-modal-tools select{min-width:190px}
+.catalog-modal-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:12px}
+.category-browse{margin:0 0 12px}
+.category-chip{min-height:34px}
+.admin-feature-actions{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.feature-picker-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
+.feature-picker-item{display:flex;gap:10px;align-items:center;padding:9px;border:1px solid var(--line);border-radius:11px;background:#fff;min-width:0}
+.feature-picker-item img{width:64px;height:64px;object-fit:contain;background:#fff;border:1px solid var(--line);border-radius:8px;flex:0 0 64px}
+.feature-picker-item label{display:flex;gap:7px;align-items:flex-start;font-size:12px;font-weight:700;min-width:0}
+.feature-picker-item input{min-width:auto;margin-top:2px}
+.admin-actions-row{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px}
+.admin-title{color:var(--blue)}
+/* Full Catalog modal replaces the old inline catalog view */
+#catalogView{display:none}
+#catalogView.is-open{display:block}
+#catalogView.modal-shell{display:none}
+#catalogView.modal-shell.is-open{display:flex}
+#catalogView .modal-dialog{width:min(1320px,97vw)}
+#catalogView .grid{grid-template-columns:repeat(auto-fill,minmax(190px,1fr))}
+#catalogView .summary{margin:8px 2px 12px}
+@media(max-width:900px){
+ .header-inner{align-items:center}
+ .brand-lockup{gap:13px}
+ .ae-logo{width:clamp(150px,24vw,250px);max-height:90px}
+ .contact-inner{grid-template-columns:1fr auto}
+ .contact-footer p{max-width:560px}
+}
+@media(max-width:650px){
+ .site-header{padding:12px 0}
+ .header-inner{width:92%;align-items:flex-start;flex-direction:column;gap:10px}
+ .brand-lockup{width:100%;align-items:center;flex-direction:row;gap:11px}
+ .ae-logo{width:112px;max-height:72px;flex:0 0 112px}
+ .header-copy .tag{font-size:9px;letter-spacing:1px}
+ .header-copy h1{font-size:clamp(17px,5vw,23px);margin:3px 0}
+ .header-copy p{font-size:10px;line-height:1.25}
+ .wholesale-cta{align-self:flex-end;padding:8px 12px;font-size:11px}
+ main.wrap{width:92%;padding:10px 0 16px}
+ .toolbar{padding:9px;margin-bottom:10px}
+ .featured-section{padding:10px}
+ .featured-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .featured-photo{height:145px}
+ .modal-shell{padding:7px;align-items:stretch}
+ .modal-dialog{width:100%;max-height:calc(100dvh - 14px);padding:12px;border-radius:13px}
+ .modal-titlebar{top:-12px;padding:1px 0 9px}
+ .catalog-modal-tools{grid-template-columns:1fr}
+ .catalog-modal-tools select{width:100%}
+ #catalogView .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ #catalogView .photo{height:135px;min-height:135px;flex-basis:135px;padding:7px}
+ #catalogView .details{padding:9px}
+ .contact-footer{padding:6px 4%}
+ .contact-inner{width:100%;grid-template-columns:1fr;gap:5px}
+ .contact-links{display:none}
+ .footer-bottom{width:100%;font-size:8px;margin-top:4px;padding-top:3px}
+ .floating-messenger{width:50px;height:50px;right:13px;bottom:13px}
+ .formgrid,.wholesale-grid{grid-template-columns:1fr}
+ .wholesale-field.full,.field.full{grid-column:auto}
+ .admin-applications table{min-width:580px}
+}
+@media(min-width:1500px){main.wrap{width:92%}.header-inner,.contact-inner,.footer-bottom{max-width:1700px}}
+
+.featured-item{min-height:245px}
+.featured-photo img{object-fit:contain}
+.admin-applications{padding-top:15px;border-top:1px solid var(--line)}
+.admin-applications table{width:100%;border-collapse:collapse;font-size:12px;min-width:650px}
+.admin-applications th,.admin-applications td{padding:9px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.admin-applications th{color:var(--blue)}
+@media(max-width:650px){.featured-item{min-height:205px}.featured-photo{height:145px}.featured-meta strong{font-size:12px}.featured-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* V1.6 footer alignment refinement */
+.contact-footer{padding:9px 0 7px!important}
+.contact-inner{width:92%!important;max-width:1600px!important;margin:0 auto!important;display:flex!important;align-items:center!important;justify-content:space-between!important;gap:18px!important}
+.contact-inner>div:first-child{flex:1;min-width:0;text-align:left}
+.contact-footer h2,.contact-footer strong,.contact-footer p{text-align:left!important}
+.footer-bottom{width:92%!important;max-width:1600px!important;margin:6px auto 0!important;padding:5px 0 0!important;text-align:left!important;box-sizing:border-box;border-top:1px solid rgba(255,255,255,.25)}
+.footer-bottom .wrap{width:100%!important;max-width:none!important;margin:0!important;padding:0!important;text-align:left!important}
+.contact-links{justify-content:flex-end;align-items:center}
+@media(max-width:650px){
+ .contact-footer{padding:8px 0 7px!important}
+ .contact-inner{width:92%!important;display:flex!important;flex-direction:column!important;align-items:flex-start!important;gap:5px!important}
+ .contact-links{display:none!important}
+ .footer-bottom{width:92%!important;margin:5px auto 0!important;text-align:left!important}
+ .footer-bottom .wrap{font-size:8px;line-height:1.35}
+}
+
+/* V1.7 translucent AE Home chrome and Admin modal */
+.site-header{
+ background:rgba(23,79,145,.84)!important;
+ color:#fff!important;
+ -webkit-backdrop-filter:blur(14px) saturate(145%);
+ backdrop-filter:blur(14px) saturate(145%);
+ border-bottom:1px solid rgba(255,255,255,.22);
+ box-shadow:0 5px 22px rgba(13,43,78,.12);
+}
+.site-header .header-copy .tag,.site-header .header-copy h1,.site-header .header-copy p{
+ color:#fff!important;
+ text-shadow:0 1px 3px rgba(0,24,55,.72),0 0 12px rgba(0,24,55,.18)!important;
+}
+.header-actions{display:flex;align-items:center;gap:9px;flex:0 0 auto}
+.admin-cta{
+ border:1px solid rgba(255,255,255,.72);background:rgba(255,255,255,.94);color:#174F91;
+ border-radius:999px;padding:10px 16px;font-weight:850;cursor:pointer;white-space:nowrap;
+ box-shadow:0 3px 12px rgba(0,0,0,.12)
+}
+.admin-cta:hover{background:#fff}
+.contact-footer{
+ background:rgba(23,79,145,.88)!important;color:#fff!important;
+ -webkit-backdrop-filter:blur(12px) saturate(140%);backdrop-filter:blur(12px) saturate(140%);
+ border-top:1px solid rgba(255,255,255,.2)
+}
+.contact-footer h2,.contact-footer strong,.contact-footer p,.footer-bottom{color:#fff!important;text-shadow:0 1px 2px rgba(0,20,48,.55)}
+#loginPanel .admin-login-dialog{width:min(480px,94vw);max-height:calc(100dvh - 36px)}
+#adminPanel .admin-portal-dialog{width:min(1380px,97vw);max-height:calc(100dvh - 36px)}
+#adminPanel .adminhead{position:sticky;top:-18px;z-index:5;background:var(--bg);padding:3px 0 12px;border-bottom:1px solid var(--line);margin-bottom:14px}
+.admin-modal-actions{display:flex;align-items:center;gap:7px}
+.admin-modal-actions .modal-close{min-width:40px}
+.modal-shell[aria-hidden="true"]{display:none!important}
+.modal-shell.is-open[aria-hidden="false"]{display:flex!important}
+@media(max-width:650px){
+ .header-actions{width:100%;justify-content:flex-end}
+ .admin-cta{padding:8px 12px;font-size:11px}
+ #adminPanel .admin-portal-dialog{width:100%;max-height:calc(100dvh - 14px)}
+ #loginPanel .admin-login-dialog{width:100%}
+ .site-header{background:rgba(23,79,145,.92)!important}
+ .contact-footer{background:rgba(23,79,145,.94)!important}
+}
+
+/* V1.9: put wholesale applications first in the admin workspace */
+#adminApplications{
+ margin:0 0 20px!important;
+ padding:15px 16px 16px!important;
+ border:1px solid #D7E2EE;
+ border-left:4px solid #174F91;
+ border-radius:12px;
+ background:#F4F8FC;
+}
+#adminApplications .adminhead{margin-bottom:8px}
+#adminApplications .admin-title{font-size:19px}
+#adminApplications .hint{color:#4D6278}
+#adminApplications .tablewrap{overflow-x:auto}
+@media(max-width:650px){
+ #adminApplications{padding:11px!important;margin-bottom:15px!important}
+ #adminApplications .adminhead{align-items:flex-start;gap:8px;flex-wrap:wrap}
+ #adminApplications .admin-title{font-size:16px}
+}
+
+/* V2.0 private wholesale pricing */
+.currency-input{display:flex;align-items:center;border:1px solid #c8d9d8;border-radius:9px;background:#fff;overflow:hidden}.currency-input span{padding:10px 0 10px 11px;color:#087653;font-weight:850}.currency-input input{width:100%;border:0!important;outline:0;box-shadow:none!important}.partner-wholesale-price{font-size:20px;font-weight:900;color:#087653;margin-top:8px}
+.partner-product{border:1px solid var(--line);border-radius:12px;background:#fff;padding:12px}
+.partner-product img{border-radius:8px;background:#fff}
+#wholesaleEnabledInput{accent-color:#087653}
+
+/* V2.1 product editor usability fix inside Admin modal */
+#adminPanel .product-editor{scroll-margin-top:76px;padding:13px;border:1px solid var(--line);border-radius:12px;background:#fff}
+#adminPanel .editor-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:10px}
+#adminPanel .editor-heading h2{margin:0;color:var(--blue);font-size:19px}
+#adminPanel .admin-portal-dialog{scroll-behavior:smooth}
+#adminPanel .producttable button{white-space:nowrap}
+@media(max-width:650px){
+ #adminPanel .product-editor{padding:10px}
+ #adminPanel .editor-heading{align-items:flex-start;flex-direction:column;gap:3px}
+}
+
+/* V2.5 glass-style surfaces */
+body{background:linear-gradient(135deg,rgba(114,210,241,.22),rgba(99,195,160,.16)),var(--bg);background-attachment:fixed}
+.site-header{background:rgba(23,79,145,.78)!important;backdrop-filter:blur(16px) saturate(145%);-webkit-backdrop-filter:blur(16px) saturate(145%);border-bottom:1px solid rgba(255,255,255,.25)}
+.toolbar,.panel,.wholesale-card{background:rgba(255,255,255,.78)!important;backdrop-filter:blur(14px) saturate(140%);-webkit-backdrop-filter:blur(14px) saturate(140%);border-color:rgba(255,255,255,.65);box-shadow:0 10px 28px rgba(23,59,58,.07)}
+.card,.details,.photo,.partner-product{background:rgba(255,255,255,.94)}
+.contact-footer{background:rgba(23,79,145,.84)!important;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+</style></head><body><header class="site-header"><div class="wrap header-inner"><div class="brand-lockup"><img class="ae-logo" src="data:image/webp;base64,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" alt="AE Home Trade Corp. logo"><div class="header-copy"><div class="tag">ELEVATE LIVING AT EASE.</div><h1>AE Home Product Catalog</h1><p>Explore gadgets, appliances, furniture, solar products, home essentials and more.</p></div></div><div class="header-actions">
+ <button class="admin-cta" type="button" onclick="openAdminLogin()">Admin</button>
+ <a class="wholesale-cta" href="#wholesale" onclick="openWholesale(event)">Wholesalers? Join Us! <span aria-hidden="true">↗</span></a>
+</div></div></header>
+<main class="wrap"><section class="toolbar"><div class="row"><input id="search" type="search" oninput="if(this.value.trim()&&!catalogOpen)showCatalog();render()" placeholder="Search model, brand or storage…"><button class="btn" onclick="resetFilters()">Reset</button></div></section>
+<section id="homeView">
+<section id="featuredSection" class="featured-section" aria-label="Featured products">
+  <div class="featured-heading">
+    <div><span class="featured-kicker">AE HOME PICKS</span><h2>Featured Products</h2><p>Discover selected products from our collection.</p></div>
+  </div>
+  <div id="featuredGrid" class="featured-grid"></div>
+  <div class="home-catalog-action"><button class="btn primary" type="button" onclick="showCatalog()">View Full Catalog →</button></div>
+</section>
+</section>
+<section id="catalogView" class="modal-shell" aria-hidden="true" onclick="if(event.target===this)closeCatalog()">
+ <div class="modal-dialog">
+  <div class="modal-titlebar"><h2>AE Home Product Catalog</h2><button class="btn modal-close" type="button" onclick="closeCatalog()" aria-label="Close catalog">×</button></div>
+  <div class="catalog-modal-tools">
+   <input id="catalogSearch" type="search" placeholder="Search products, brands or models…" oninput="syncCatalogSearch()">
+   <select id="category" aria-label="Filter by category" onchange="renderCatalogModal()"> <option value="">All categories (A–Z)</option></select>
+  </div>
+  
+  <div class="summary"><span id="count">Loading catalog…</span><span>Cash & installment options available</span></div>
+  <div id="message" class="panel">Loading products…</div>
+  <div id="grid" class="grid"></div>
+ </div>
+</section>
+
+<section id="adminPanel" class="modal-shell" aria-hidden="true" onclick="if(event.target===this)closeAdminPortal()">\n<div class="modal-dialog admin-portal-dialog" role="dialog" aria-modal="true" aria-labelledby="adminPortalTitle"><div class="adminhead"><h2 class="admin-title" id="adminPortalTitle">AE Home Admin</h2><div class="admin-modal-actions"><button class="btn" type="button" onclick="logout()">Log out</button><button class="btn modal-close" type="button" onclick="closeAdminPortal()" aria-label="Close admin portal">×</button></div></div><div class="row" style="margin:0 0 14px"><span class="hint">ADMIN MODE · Changes publish to the public catalog after saving.</span></div>
+<div id="adminApplications" class="admin-applications" style="margin-top:22px">
+ <div class="adminhead"><h2 class="admin-title">Wholesale Partner Applications</h2><button class="btn" type="button" onclick="loadWholesaleApplications()">Refresh Applications</button></div>
+ <p class="hint">Review pending wholesale partner registrations here. Approved partners can access the wholesale portal.</p>
+ <div id="applicationRows"></div>
+</div>
+<div class="admin-actions-row"><button class="btn primary" type="button" onclick="openFeaturedManager()">Manage Featured Products</button></div>
+<div id="productEditor" class="product-editor"><div class="editor-heading"><h2 id="productEditorTitle">Add Product</h2><span class="hint">Select Edit from the product list to update an existing item.</span></div><div class="formgrid"><input id="pid" type="hidden"><div class="field"><label>Brand</label><input id="brandInput" placeholder="e.g. Samsung"></div><div class="field"><label>Category</label><select id="categoryInput"></select></div><div class="field"><label>Product model *</label><input id="modelInput" placeholder="Product model"></div><div class="field"><label>Variants / Storage</label><input id="variantsInput" placeholder="e.g. 8GB + 256GB"></div><div class="field"><label>Retail Price</label><div class="currency-input"><span>₱</span><input id="priceInput" inputmode="decimal" placeholder="12,990"></div></div><div class="field"><label>Wholesale Price (private)</label><div class="currency-input"><span>₱</span><input id="wholesalePriceInput" inputmode="decimal" placeholder="4,850"></div></div>
+<div class="field"><label>Wholesale Minimum Order Qty</label><input id="wholesaleMOQInput" type="number" min="1" step="1" value="1"></div>
+<div class="field full"><label><input id="wholesaleEnabledInput" type="checkbox" style="min-width:auto"> Make this product available in the approved Wholesale Partner Portal</label><div class="hint">Wholesale price is private and is not included in the public catalog response.</div></div><div class="field full"><label>Product photo link (recommended)</label><input id="photoInput" type="url" placeholder="Paste direct public image URL from your AE Home Facebook Page" autocomplete="url"><div class="hint">Copy the image address itself, not the Facebook post/share link. The image must be publicly viewable.</div><div class="imagepreview"><img id="photoPreview" alt="Product photo preview" hidden><div class="previewtext" id="photoPreviewText">Paste an image link to preview it here.</div></div><details><summary class="hint">Or upload an image file (backup option)</summary><input id="photoFile" type="file" accept="image/jpeg,image/png,image/webp,image/gif" style="margin-top:8px"><div class="hint">JPG, PNG, WEBP or GIF · maximum 5 MB</div></details></div><div class="field full"><label>Remarks / Note</label><textarea id="noteInput" placeholder="Optional product information"></textarea></div><div class="field full"><label><input id="verifiedInput" type="checkbox" style="min-width:auto"> Photo confirmed by AE Home</label></div>
+<div class="field full"><label><input id="featuredInput" type="checkbox" style="min-width:auto"> Show this product in Featured Products on homepage</label></div></div></div>
+<div class="row" style="margin-top:12px"><button class="btn primary" onclick="saveProduct()">Save product</button><button class="btn" onclick="clearForm()">Clear form</button></div><hr style="border:0;border-top:1px solid #edf1f1;margin:17px 0"><h2>Add Category</h2><div class="row"><input id="newCategory" placeholder="New category name"><button class="btn primary" onclick="addCategory()">Add category</button></div>
+<h2 style="margin-top:20px">Manage Products</h2><div class="tablewrap"><table class="producttable"><thead><tr><th>Product</th><th>Brand</th><th>Category</th><th>Price</th><th>Actions</th></tr></thead><tbody id="manageRows"></tbody></table></div>
+
+</div>
+</section>
+
+</main>
+<section id="loginPanel" class="modal-shell" aria-hidden="true" onclick="if(event.target===this)closeAdminLogin()">
+ <div class="modal-dialog admin-login-dialog" role="dialog" aria-modal="true" aria-labelledby="adminLoginTitle">
+  <div class="modal-titlebar"><h2 id="adminLoginTitle">AE Home Admin</h2><button class="btn modal-close" type="button" onclick="closeAdminLogin()" aria-label="Close admin login">×</button></div>
+  <p class="hint">Catalog owner only · Authorized access</p>
+  <div class="login"><input id="adminEmail" type="email" placeholder="Authorized admin email" autocomplete="username"><input id="password" type="password" placeholder="Admin password" autocomplete="current-password"><button class="btn primary" onclick="login()">Unlock admin</button><span id="loginMsg" class="hint"></span></div>
+ </div>
+</section>
+
+<section id="featuredManager" class="modal-shell" aria-hidden="true" onclick="if(event.target===this)closeFeaturedManager()">
+ <div class="modal-dialog">
+  <div class="modal-titlebar"><h2>AE Home Admin · Manage Featured Products</h2><button class="btn modal-close" type="button" onclick="closeFeaturedManager()">×</button></div>
+  <p class="hint">Select up to six products to display on the homepage. You can search or filter by category.</p>
+  <div class="catalog-modal-tools"><input id="featuredSearch" type="search" placeholder="Search products…" oninput="renderFeaturedPicker()"><select id="featuredCategory" onchange="renderFeaturedPicker()"><option value="">All categories (A–Z)</option></select></div>
+  <div class="admin-feature-actions"><span id="featuredSelectedCount" class="hint">0 of 6 selected</span><button class="btn" type="button" onclick="clearFeaturedSelection()">Clear selection</button></div>
+  <div id="featuredPickerList" class="feature-picker-list"></div>
+  <div class="admin-feature-actions"><button class="btn primary" type="button" onclick="saveFeaturedSelection()">Save Featured Products</button><button class="btn" type="button" onclick="closeFeaturedManager()">Cancel</button><span id="featuredSaveStatus" class="hint"></span></div>
+ </div>
+</section>
+<section id="wholesale" class="wholesale-area hidden" aria-hidden="true">
+ <div class="wholesale-card">
+  <div class="adminhead"><h2>AE Home Wholesale Partner</h2><button class="btn" type="button" onclick="closeWholesale()">← Back to Catalog</button></div>
+  <p class="hint">Interested in buying in bulk or becoming an AE Home reseller? Submit an application. Your account will remain pending until approved by our admin.</p>
+  <div class="wholesale-grid">
+   <div class="wholesale-field"><label for="partnerName">Full Name *</label><input id="partnerName" autocomplete="name" placeholder="Your full name"></div>
+   <div class="wholesale-field"><label for="partnerBusiness">Business / Store Name</label><input id="partnerBusiness" placeholder="Business name (if applicable)"></div>
+   <div class="wholesale-field full"><label for="partnerAddress">Complete Address *</label><textarea id="partnerAddress" placeholder="House no., street, barangay, city / province"></textarea></div>
+   <div class="wholesale-field"><label for="partnerContact">Contact Number *</label><input id="partnerContact" type="tel" autocomplete="tel" placeholder="09XXXXXXXXX"></div>
+   <div class="wholesale-field"><label for="partnerEmail">Email Address (Optional)</label><input id="partnerEmail" type="email" autocomplete="email" placeholder="you@example.com"></div>
+   <div class="wholesale-field"><label for="partnerPassword">Create Password *</label><input id="partnerPassword" type="password" autocomplete="new-password" placeholder="At least 8 characters"></div>
+   <div class="wholesale-field"><label for="partnerType">Business Type</label><select id="partnerType"><option>Retailer</option><option>Reseller</option><option>Online Seller</option><option>Distributor</option><option>Other</option></select></div>
+  </div>
+  <div class="wholesale-actions"><button class="btn primary" onclick="submitPartnerApplication()">Submit Application</button><button class="btn" onclick="togglePartnerLogin()">Already registered? Partner Login</button></div>
+  <div id="partnerMessage" class="wholesale-status" role="status"></div>
+  <div id="partnerLogin" class="hidden" style="margin-top:14px">
+   <div class="row"><input id="partnerLoginEmail" type="text" inputmode="email" autocomplete="username" placeholder="Registered email or mobile number"><input id="partnerLoginPassword" type="password" placeholder="Password"><button class="btn primary" onclick="partnerLogin()">Log in</button></div>
+   <div id="partnerLoginMessage" class="wholesale-status"></div>
+  </div>
+ </div>
+</section>
+<section id="partnerPortalModal" class="modal-shell" aria-hidden="true" onclick="if(event.target===this)partnerLogout()">
+ <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="partnerPortalTitle">
+  <div class="modal-titlebar"><h2 id="partnerPortalTitle">AE Home Wholesale Partner Portal</h2><button class="btn modal-close" type="button" onclick="partnerLogout()" aria-label="Close wholesale portal">×</button></div>
+  <p class="hint">Welcome! These products and prices are available only to approved AE Home wholesale partners.</p>
+  <div id="partnerProducts" class="partner-products"></div>
+  <div class="wholesale-actions"><button class="btn" type="button" onclick="partnerLogout()">Log out</button></div>
+ </div>
+</section>
+<!-- CONTACT FOOTER: replace the two href values with AE Home official links -->
+<footer class="contact-footer">
+  <div class="contact-inner">
+    <div>
+      <h2>Contact Us Here</h2>
+      <strong>AE HOME TRADE CORP.</strong>
+      <p>Have questions about our products, retail offers, or wholesale partnership? Message our official page.</p>
+    </div>
+    <div class="contact-links">
+      <!-- Replace with your official Facebook Page URL -->
+      <a class="contact-link" href="https://www.facebook.com/SuyhingMarketing/" target="_blank" rel="noopener noreferrer">
+        <span class="contact-icon" aria-hidden="true">f</span> Official Facebook Page
+      </a>
+
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="wrap">Prices, availability, colors and installment offers are subject to branch confirmation. Reference photos may differ from the actual variant. · Public catalog · View only</div>
+  </div>
+</footer>
+<a class="floating-messenger" href="https://m.me/SuyhingMarketing" target="_blank" rel="noopener noreferrer" aria-label="Chat with AE Home on Messenger" title="Chat with AE Home">
+ <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C6.48 2 2 6.15 2 11.27c0 2.92 1.47 5.52 3.77 7.22V22l3.44-1.89c.89.24 1.83.37 2.79.37 5.52 0 10-4.15 10-9.21C22 6.15 17.52 2 12 2zm1 12.4-2.55-2.72-4.98 2.72 5.48-5.82 2.62 2.72 4.91-2.72L13 14.4z"/></svg>
+</a>
+<script>
+let products=[],categories=[],adminEmail='',adminPassword='',featuredDraft=new Set(),adminWholesalePricing={};const $=id=>document.getElementById(id);function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function call(fn,...args){return new Promise((resolve,reject)=>google.script.run.withSuccessHandler(resolve).withFailureHandler(e=>reject(new Error(e.message||e)))[fn](...args));}
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeCatalog();closeFeaturedManager();closeWholesale();closeAdminLogin();closeAdminPortal();}});
+async function load(){try{const d=await call('getPublicCatalog');products=d.products||[];categories=d.categories||[];renderFilters();render();if(adminPassword){renderManage();loadAdminWholesalePricing();}}catch(e){$('message').textContent=e.message;}}
+
+let catalogOpen=false;
+function showCatalog(){
+ catalogOpen=true;$('catalogView').classList.add('is-open');$('catalogView').setAttribute('aria-hidden','false');
+ $('catalogSearch').value=$('search').value||'';renderFilters();renderCatalogModal();
+ document.body.classList.add('modal-open');setTimeout(()=>$('catalogSearch').focus(),80);
+}
+function closeCatalog(){
+ catalogOpen=false;$('catalogView').classList.remove('is-open');$('catalogView').setAttribute('aria-hidden','true');document.body.classList.remove('modal-open');
+}
+function showHome(){closeCatalog();$('search').value='';$('catalogSearch').value='';$('category').value='';renderFilters();}
+function homeSearchChanged(){if($('search').value.trim()){showCatalog();$('catalogSearch').value=$('search').value;renderCatalogModal();}}
+function syncCatalogSearch(){$('search').value=$('catalogSearch').value;renderCatalogModal();}
+function renderCatalogModal(){
+ if(!catalogOpen)return;
+ const q=$('catalogSearch').value.trim().toLowerCase().split(/\\s+/).filter(Boolean),cat=$('category').value;
+ const rows=products.filter(p=>(!cat||p.category===cat)&&q.every(t=>(p.brand+' '+p.model+' '+p.variants+' '+p.category).toLowerCase().includes(t)));
+ $('count').textContent=`${rows.length} of ${products.length} product listings`;
+ $('message').classList.toggle('hidden',rows.length>0);$('message').textContent='No matching products. Try another search.';
+ $('grid').innerHTML=rows.map(p=>`<article class="card"><div class="photo">${p.photo?`<img src="${esc(p.photo)}" alt="${esc(p.model)}" loading="lazy" onerror="this.outerHTML='<div class=placeholder>Photo unavailable</div>'">`:'<div class="placeholder">Product photo pending</div>'}</div><div class="details"><div class="eyebrow">${esc(p.brand)} · ${esc(p.category)}</div><h2>${esc(p.model)}</h2><div class="variants">${esc(p.variants)}</div>${p.price?`<div class="price">${esc(p.price)}</div>`:''}${p.note?`<div class="note">${esc(p.note)}</div>`:''}<div class="status">${p.verified?'Photo confirmed by AE Home':(p.photo?'Reference photo · exact variant to confirm':'Actual photo pending')}</div></div></article>`).join('');
+}
+function renderCategoryBrowse(){
+ const host=$('categoryBrowse');if(!host)return;
+ host.innerHTML='<button type="button" class="category-chip '+(!$('category').value?'active':'')+'" onclick="chooseCategory(\'\')">All categories</button>'+
+ categories.map(cat=>`<button type="button" class="category-chip ${$('category').value===cat?'active':''}" onclick="chooseCategory(${JSON.stringify(cat)})">${esc(cat)}</button>`).join('');
+}
+function chooseCategory(cat){$('category').value=cat;renderCatalogModal();}
+function renderFeatured(){
+ const featured=products.filter(p=>p.featured && p.photo).slice(0,6);
+ const section=$('featuredSection'),grid=$('featuredGrid');
+ section.classList.remove('hidden');
+ if(!featured.length){grid.innerHTML='<p class="hint">Featured products will appear here when selected by AE Home.</p>';return;}
+ grid.innerHTML=featured.map((p,i)=>`<button type="button" class="featured-item" onclick="openFeatured(${i})"><div class="featured-photo"><img src="${esc(p.photo)}" alt="${esc(p.model)}" loading="lazy" onerror="this.closest('.featured-item').classList.add('hidden')"></div><div class="featured-meta"><small>${esc(p.category||'AE Home')}</small><strong>${esc(p.model)}</strong></div></button>`).join('');
+}
+function openFeatured(index){
+ const featured=products.filter(p=>p.featured && p.photo).slice(0,6),p=featured[index];if(!p)return;
+ showCatalog();$('search').value=p.model;$('catalogSearch').value=p.model;$('category').value='';renderCatalogModal();$('catalogSearch').focus();
+}
+function renderFilters(){
+ const c=$('category'),old=c.value,sorted=[...categories].sort((a,b)=>a.localeCompare(b,undefined,{sensitivity:'base'}));
+ c.innerHTML='<option value="">All categories (A–Z)</option>'+sorted.map(x=>`<option>${esc(x)}</option>`).join('');
+ if(sorted.includes(old))c.value=old;
+ $('categoryInput').innerHTML=sorted.map(x=>`<option>${esc(x)}</option>`).join('');
+ const fc=$('featuredCategory'),fOld=fc.value;
+ fc.innerHTML='<option value="">All categories (A–Z)</option>'+sorted.map(x=>`<option>${esc(x)}</option>`).join('');
+ if(sorted.includes(fOld))fc.value=fOld;
+}
+function resetFilters(){$('search').value='';$('catalogSearch').value='';$('category').value='';renderFilters();if(catalogOpen)renderCatalogModal();renderFeatured();}
+function render(){renderFeatured();if(catalogOpen)renderCatalogModal();}
+function openAdminLogin(){
+ $('loginPanel').classList.add('is-open');$('loginPanel').setAttribute('aria-hidden','false');document.body.classList.add('modal-open');
+ setTimeout(()=>$('adminEmail').focus(),60);
+}
+function closeAdminLogin(){
+ if(document.activeElement&&$('loginPanel').contains(document.activeElement))document.activeElement.blur();
+ $('loginPanel').classList.remove('is-open');$('loginPanel').setAttribute('aria-hidden','true');document.body.classList.remove('modal-open');
+}
+function closeAdminPortal(){
+ if(document.activeElement&&$('adminPanel').contains(document.activeElement))document.activeElement.blur();
+ $('adminPanel').classList.remove('is-open');$('adminPanel').setAttribute('aria-hidden','true');document.body.classList.remove('modal-open');
+}
+async function login(){
+ const e=$('adminEmail').value.trim().toLowerCase(),p=$('password').value;
+ if(!e||!p){$('loginMsg').textContent='Enter your admin email and password.';return;}
+ try{
+  if(await call('isAdmin',e,p)){
+   adminEmail=e;adminPassword=p;closeAdminLogin();
+   $('adminPanel').classList.add('is-open');$('adminPanel').setAttribute('aria-hidden','false');document.body.classList.add('modal-open');
+   renderManage();loadWholesaleApplications();loadAdminWholesalePricing();$('loginMsg').textContent='';
+  }else $('loginMsg').textContent='Incorrect password.';
+ }catch(err){$('loginMsg').textContent=err.message;}
+}
+function logout(){
+ adminEmail='';adminPassword='';closeAdminPortal();$('password').value='';clearForm();
+}
+async function loadAdminWholesalePricing(){
+ if(!adminEmail||!adminPassword)return;
+ try{
+  const rows=await call('getAdminWholesalePricing',adminEmail,adminPassword);
+  adminWholesalePricing={};rows.forEach(x=>adminWholesalePricing[x.id]=x);
+ }catch(e){console.warn('Could not load private wholesale pricing:',e.message);}
+}
+function clearForm(){$('productEditorTitle').textContent='Add Product';['pid','brandInput','modelInput','variantsInput','priceInput','wholesalePriceInput','photoInput','noteInput'].forEach(id=>$(id).value='');$('photoFile').value='';$('wholesaleMOQInput').value='1';$('wholesaleEnabledInput').checked=false;$('verifiedInput').checked=false;$('featuredInput').checked=false;showPhotoPreview('');if(categories.length)$('categoryInput').value=categories[0];}
+async function editProduct(id){
+ const p=products.find(x=>String(x.id)===String(id));if(!p){alert('Product not found in the current catalog. Please refresh and try again.');return;}
+ try{
+  if(!adminWholesalePricing[id]&&adminEmail&&adminPassword)await loadAdminWholesalePricing();
+  const wp=adminWholesalePricing[id]||{};$('productEditorTitle').textContent='Edit Product';
+  $('pid').value=p.id;$('brandInput').value=p.brand||'';$('categoryInput').value=p.category||'';
+  $('modelInput').value=p.model||'';$('variantsInput').value=p.variants||'';$('priceInput').value=p.price||'';
+  $('wholesalePriceInput').value=wp.wholesalePrice||'';$('wholesaleMOQInput').value=wp.wholesaleMOQ||1;
+  $('wholesaleEnabledInput').checked=!!wp.wholesaleEnabled;$('photoInput').value=p.photo||'';
+  $('photoFile').value='';showPhotoPreview(p.photo||'');$('noteInput').value=p.note||'';
+  $('verifiedInput').checked=!!p.verified;$('featuredInput').checked=!!p.featured;
+  const modal=$('#adminPanel .admin-portal-dialog'),editor=$('productEditor');
+  if(modal&&editor){const top=editor.offsetTop-12;modal.scrollTo({top:Math.max(0,top),behavior:'smooth'});}
+  $('productEditorTitle').scrollIntoView({block:'nearest',behavior:'smooth'});
+  setTimeout(()=>$('modelInput').focus({preventScroll:true}),250);
+ }catch(err){alert('Unable to open product for editing: '+(err&&err.message?err.message:String(err)));}
+}
+function showPhotoPreview(url){const img=$('photoPreview'),msg=$('photoPreviewText');if(!url){img.hidden=true;img.removeAttribute('src');msg.textContent='Paste an image link to preview it here.';return;}img.hidden=false;msg.textContent='Loading image preview…';img.onload=()=>{msg.textContent='Image preview loaded.';};img.onerror=()=>{img.hidden=true;msg.textContent='Preview unavailable. Use a direct public image link, not a Facebook post URL.';};img.src=url;}
+async function saveProduct(){const saveBtn=document.querySelector('#adminPanel button[onclick="saveProduct()"]');try{if(saveBtn){saveBtn.disabled=true;saveBtn.textContent='Saving…';}const file=$('photoFile').files[0];let photo=$('photoInput').value.trim();if(file){photo=await readUpload(file);}if(photo&&!/^https:\/\//i.test(photo))throw new Error('Please paste a complete public https:// image URL.');if(photo&&/(facebook\.com\/(photo|posts|share)|fb\.com\/)/i.test(photo))throw new Error('That looks like a Facebook post/share link, not a direct image link. Open the photo itself and copy its image address.');const p={id:$('pid').value,brand:$('brandInput').value.trim(),category:$('categoryInput').value,model:$('modelInput').value.trim(),variants:$('variantsInput').value.trim(),price:$('priceInput').value.trim(),wholesalePrice:$('wholesalePriceInput').value.trim(),wholesaleMOQ:Number($('wholesaleMOQInput').value||1),wholesaleEnabled:$('wholesaleEnabledInput').checked,photo,verified:$('verifiedInput').checked,featured:$('featuredInput').checked,note:$('noteInput').value.trim()};if(!p.model)throw new Error('Product model is required.');await call('saveProduct',adminEmail,adminPassword,p);clearForm();await load();alert('Product saved successfully.');}catch(e){alert('Could not save product: '+(e&&e.message?e.message:String(e)));}finally{if(saveBtn){saveBtn.disabled=false;saveBtn.textContent='Save product';}}}
+function readUpload(file){return new Promise((resolve,reject)=>{const r=new FileReader();r.onload=async()=>{try{resolve(await call('uploadProductImage',adminEmail,adminPassword,r.result,file.name));}catch(e){reject(e);}};r.onerror=()=>reject(new Error('Could not read image.'));r.readAsDataURL(file);});}
+async function addCategory(){try{const name=$('newCategory').value.trim();categories=await call('addCategory',adminEmail,adminPassword,name);$('newCategory').value='';renderFilters();alert('Category added.');}catch(e){alert(e.message);}}
+async function removeProduct(id){if(!confirm('Delete this product?'))return;try{await call('deleteProduct',adminEmail,adminPassword,id);await load();}catch(e){alert(e.message);}}
+function openFeaturedManager(){
+ if(!adminPassword){alert('Please unlock AE Home Admin first.');return;}
+ $('featuredSearch').value='';$('featuredCategory').value='';featuredDraft=new Set(products.filter(p=>p.featured).map(p=>p.id));
+ renderFeaturedPicker();$('featuredManager').classList.add('is-open');$('featuredManager').setAttribute('aria-hidden','false');document.body.classList.add('modal-open');
+}
+function closeFeaturedManager(){$('featuredManager').classList.remove('is-open');$('featuredManager').setAttribute('aria-hidden','true');document.body.classList.remove('modal-open');}
+function renderFeaturedPicker(){
+ const q=$('featuredSearch').value.trim().toLowerCase(),cat=$('featuredCategory').value;
+ const rows=products.filter(p=>(!cat||p.category===cat)&&(!q||(p.brand+' '+p.model+' '+p.category).toLowerCase().includes(q)));
+ $('featuredSelectedCount').textContent=featuredDraft.size+' of 6 selected';
+ $('featuredPickerList').innerHTML=rows.map(p=>`<div class="feature-picker-item"><img src="${esc(p.photo||'')}" alt="" onerror="this.style.visibility='hidden'"><label><input type="checkbox" data-feature-id="${esc(p.id)}" ${featuredDraft.has(p.id)?'checked':''} onchange="featureSelectionChanged(this)"> <span>${esc(p.model)}<br><small>${esc(p.brand)} · ${esc(p.category)}</small></span></label></div>`).join('')||'<p class="hint">No products found.</p>';
+}
+function featureSelectionChanged(el){
+ const id=el.getAttribute('data-feature-id');
+ if(el.checked)featuredDraft.add(id);else featuredDraft.delete(id);
+ if(featuredDraft.size>6){featuredDraft.delete(id);el.checked=false;alert('You can select up to four featured products.');}
+ $('featuredSelectedCount').textContent=featuredDraft.size+' of 6 selected';
+}
+function clearFeaturedSelection(){featuredDraft.clear();renderFeaturedPicker();$('featuredSelectedCount').textContent='0 of 6 selected';}
+async function saveFeaturedSelection(){
+ const status=$('featuredSaveStatus');
+ const saveButton=document.querySelector('#featuredManager button[onclick="saveFeaturedSelection()"]');
+ if(saveButton){saveButton.disabled=true;saveButton.textContent='Saving…';}
+ status.textContent='Saving featured products…';
+ try{
+  const selectedIds=featuredDraft;
+  if(selectedIds.size>6)throw new Error('Select no more than six featured products.');
+  for(const p of products){
+   const desired=selectedIds.has(p.id);
+   if(!!p.featured!==desired){
+    await call('saveProduct',adminEmail,adminPassword,{...p,featured:desired});
+   }
+  }
+  await load();featuredDraft=new Set(products.filter(p=>p.featured).map(p=>p.id));renderFeaturedPicker();status.textContent='Featured products saved.';
+ }catch(e){status.textContent='Could not save featured products: '+(e&&e.message?e.message:String(e));}
+ finally{if(saveButton){saveButton.disabled=false;saveButton.textContent='Save Featured Products';}}
+}
+function renderManage(){
+ const host=$('manageRows');
+ if(!host)return;
+ host.innerHTML=products.map(p=>`<tr><td>${esc(p.model)}</td><td>${esc(p.brand)}</td><td>${esc(p.category)}</td><td>${esc(p.price)}</td><td><div class="actions"><button class="btn" type="button" data-edit-product="${esc(p.id)}">Edit</button><button class="btn danger" type="button" data-delete-product="${esc(p.id)}">Delete</button></div></td></tr>`).join('');
+}
+function handleManageProductAction(event){
+ const editButton=event.target.closest('[data-edit-product]');
+ if(editButton){event.preventDefault();editProduct(editButton.getAttribute('data-edit-product'));return;}
+ const deleteButton=event.target.closest('[data-delete-product]');
+ if(deleteButton){event.preventDefault();removeProduct(deleteButton.getAttribute('data-delete-product'));}
+}
+
+
+let partnerSessionEmail='';
+function openWholesale(event){if(event)event.preventDefault();const section=$('wholesale');section.classList.remove('hidden');section.classList.add('is-open');section.setAttribute('aria-hidden','false');document.body.classList.add('wholesale-open');$('partnerMessage').textContent='';window.setTimeout(()=>{const first=$('partnerName');if(first)first.focus();},50);}
+function closeWholesale(){const section=$('wholesale');if(!section)return;section.classList.remove('is-open');section.classList.add('hidden');section.setAttribute('aria-hidden','true');document.body.classList.remove('wholesale-open');const loginPanel=$('partnerLogin');if(loginPanel)loginPanel.classList.add('hidden');}
+function togglePartnerLogin(){$('partnerLogin').classList.toggle('hidden');}
+async function submitPartnerApplication(){
+ const p={name:$('partnerName').value.trim(),business:$('partnerBusiness').value.trim(),address:$('partnerAddress').value.trim(),contact:$('partnerContact').value.trim(),email:$('partnerEmail').value.trim().toLowerCase(),password:$('partnerPassword').value,businessType:$('partnerType').value};
+ const msg=$('partnerMessage');msg.textContent='Submitting application…';
+ try{const r=await call('submitWholesaleApplication',p);msg.textContent=r.message;['partnerName','partnerBusiness','partnerAddress','partnerContact','partnerEmail','partnerPassword'].forEach(id=>$(id).value='');}
+ catch(e){msg.textContent=e.message;}
+}
+async function partnerLogin(){
+ const email=$('partnerLoginEmail').value.trim(),password=$('partnerLoginPassword').value,msg=$('partnerLoginMessage');
+ msg.textContent='Checking account…';
+ try{const r=await call('wholesalePartnerLogin',email,password);partnerSessionEmail=email;$('partnerLogin').classList.add('hidden');$('partnerMessage').textContent='';renderPartnerProducts(r.products||[]);closeWholesale();openPartnerPortal();msg.textContent='';}
+ catch(e){msg.textContent=e.message;}
+}
+function formatPeso(value){const raw=String(value??'').replace(/[^0-9.]/g,'');const n=Number(raw);return Number.isFinite(n)&&raw!==''?'₱'+n.toLocaleString('en-PH',{minimumFractionDigits:2,maximumFractionDigits:2}):'₱'+String(value||'0');}
+function openPartnerPortal(){const m=$('partnerPortalModal');m.classList.add('is-open');m.setAttribute('aria-hidden','false');document.body.classList.add('modal-open');}
+function closePartnerPortal(){const m=$('partnerPortalModal');m.classList.remove('is-open');m.setAttribute('aria-hidden','true');document.body.classList.remove('modal-open');}
+function renderPartnerProducts(rows){
+ $('partnerProducts').innerHTML=rows.map(p=>`<div class="partner-product">${p.photo?`<img src="${esc(p.photo)}" alt="${esc(p.model)}" style="width:100%;height:145px;object-fit:contain" loading="lazy">`:''}<small>${esc(p.brand)} · ${esc(p.category)}</small><strong>${esc(p.model)}</strong><small>${esc(p.variants)}</small><div class="partner-wholesale-price">${formatPeso(p.wholesalePrice)}</div><div class="hint">Minimum order: ${Number(p.wholesaleMOQ||1)} unit(s)</div></div>`).join('')||'<p>No wholesale products are currently available. Please check again later.</p>';
+}
+function partnerLogout(){partnerSessionEmail='';closePartnerPortal();$('partnerLogin').classList.remove('hidden');$('partnerLoginPassword').value='';openWholesale();}
+async function loadWholesaleApplications(){
+ if(!adminEmail||!adminPassword)return;
+ try{const rows=await call('getWholesaleApplications',adminEmail,adminPassword);$('adminApplications').classList.remove('hidden');
+ $('applicationRows').innerHTML=rows.length?`<table><thead><tr><th>Name / Business</th><th>Contact</th><th>Address</th><th>Status</th><th>Action</th></tr></thead><tbody>${rows.map(a=>`<tr><td><strong>${esc(a.name)}</strong><br>${esc(a.business||a.businessType)}<br>${esc(a.email)}</td><td>${esc(a.contact)}</td><td>${esc(a.address)}</td><td>${esc(a.status)}</td><td>${a.status==='Pending'?`<button class="btn primary" onclick="reviewPartner('${a.id}','Approved')">Approve</button> <button class="btn danger" onclick="reviewPartner('${a.id}','Rejected')">Reject</button>`:''}</td></tr>`).join('')}</tbody></table>`:'<p class="hint">No wholesale applications yet.</p>';
+ }catch(e){$('applicationRows').textContent=e.message;}
+}
+async function reviewPartner(id,status){if(!confirm(status+' this wholesale application?'))return;try{await call('reviewWholesaleApplication',adminEmail,adminPassword,id,status);loadWholesaleApplications();}catch(e){alert(e.message);}}
+
+$('manageRows').addEventListener('click',handleManageProductAction);document.addEventListener('keydown',e=>{if(e.key==='Escape'){if($('partnerPortalModal').classList.contains('is-open'))partnerLogout();else if($('wholesale').classList.contains('is-open'))closeWholesale();}});$('search').addEventListener('input',render);$('category').addEventListener('change',render);$('photoInput').addEventListener('input',()=>showPhotoPreview($('photoInput').value.trim()));$('photoFile').addEventListener('change',()=>{if($('photoFile').files[0])$('photoInput').value='';});load();
+</script></body></html>
